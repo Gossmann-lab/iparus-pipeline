@@ -5,8 +5,7 @@ This repository contains the scripts used to build the **IPARUS** great tit (*Pa
 **This repository matches IPARUS Database Version 1.0.**
 
 - Website: [IPARUS](https://gossmann-lab.github.io/iparus/)
-- Manuscript: TODO add citation
-
+- Manuscript: Hajihoseinigazestani & Vellnow et al. *IPARUS: An interactive web platform for genomic resources of the songbird genus Parus.* In preparation.
 ---
 
 ## Repository contents
@@ -288,9 +287,11 @@ samtools quickcheck -v *.bam
 
 ## Example analysis
 
-[example_analysis/](example_analysis/README.md) shows what the IPARUS BAM files can be used for as in the manuscript. It compares 8 *Parus minor* from China with 8 European *Parus major* along chromosome 1A, using:
+[example_analysis/](https://github.com/Gossmann-lab/iparus-pipeline/blob/main/example_analysis/README.md) reproduces the example analysis of the manuscript. It compares two groups of *Parus minor* from China (eastern Himalayas and Central/East China, 8 males each) with 8 European *Parus major* across the genome, using:
 
-- FST in windows and per gene (`example_analysis/fst_chr1A.sh`)
-- a PCA of 20 individuals, including 4 Asian *P. major* (`example_analysis/pca_chr1A.sh`)
+* a PCA of 28 individuals, including 4 Asian *P. major* (`example_analysis/pca_5chr.sh`)
+* FST in windows and per gene, for each *P. minor* group against European *P. major* (`example_analysis/fst_lineage.sh`)
+* FST between the two *P. minor* groups and the population branch statistic (PBS) of all three (`example_analysis/fst_pbs.sh`)
+* read depth and mapping quality at the candidate gene *MOV10L1* (`example_analysis/depth_check.sh`)
 
-Both use ANGSD genotype likelihoods. Its README covers the extra tools needed, every step, and every output file.
+All analyses use ANGSD genotype likelihoods. Its README covers the extra tools needed, the order of the scripts, every output file and which result of the manuscript it gives.
